@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pack the addon as it is committed in the addon repository into download/ForeverGuide-<version>.zip.
+# Committed, not working-tree: half-finished edits never ship.
+set -e
+SITE="$(cd "$(dirname "$0")/.." && pwd)"
+ADDON_REPO="${1:-$HOME/projects/forever-guide-addon}"
+TMP="$(mktemp -d)"
+git -C "$ADDON_REPO" archive HEAD addon/ForeverGuide | tar -x -C "$TMP"
+VERSION="$(sed -n 's/^## Version: *//p' "$TMP/addon/ForeverGuide/ForeverGuide.toc" | tr -d '\r')"
+rm -f "$SITE"/download/ForeverGuide-*.zip
+(cd "$TMP/addon" && zip -q -r -X "$SITE/download/ForeverGuide-$VERSION.zip" ForeverGuide)
+git -C "$ADDON_REPO" rev-parse --short HEAD > "$SITE/download/COMMIT"
+rm -rf "$TMP"
+echo "download/ForeverGuide-$VERSION.zip ($(du -h "$SITE/download/ForeverGuide-$VERSION.zip" | cut -f1)) from $(cat "$SITE/download/COMMIT")"

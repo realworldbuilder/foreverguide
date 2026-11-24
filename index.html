@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forever Guide: a leveling path for WoW Forever, planned from how you play</title>
+<meta name="description" content="A free addon for World of Warcraft: Forever. It watches your quests, and an AI you already use writes the path for your next session.">
+<meta name="theme-color" content="#131209">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forever Guide">
+<meta property="og:title" content="Forever Guide: log in knowing exactly where to go">
+<meta property="og:description" content="A free addon for World of Warcraft: Forever. It watches your quests, and an AI you already use writes the path for your next session.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forever Guide: log in knowing exactly where to go, beside the in game panel showing a leveling plan.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forever Guide: log in knowing exactly where to go">
+<meta name="twitter:description" content="A free addon for World of Warcraft: Forever. It watches your quests, and an AI you already use writes the path for your next session.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  document.documentElement.classList.add("js");
+  if (/[?&]static=1\b/.test(location.search)) document.documentElement.classList.add("static");
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The addon is free, and so is planning with any AI chat you already use."}},
+    {"@type": "Question", "name": "Do I need to pay for an AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. The free tier of any major AI chat can read the export and write a plan."}},
+    {"@type": "Question", "name": "Is it allowed?", "acceptedAnswer": {"@type": "Answer", "text": "It follows Blizzard's addon rules as we read them: it is free, its code is readable, and it does nothing for you in game. It reads what the game shows any addon and draws a panel. Blizzard has not reviewed it."}},
+    {"@type": "Question", "name": "Does it play the game for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. It cannot move, fight, accept quests or click anything. It shows a list and a map pin."}},
+    {"@type": "Question", "name": "How is this different from a written leveling guide?", "acceptedAnswer": {"@type": "Answer", "text": "A written guide is one route that every player follows step by step. Forever Guide writes a new path each time from your quest log, so it still fits after a dungeon run, a skipped zone or a week away. Today it knows less than a full written guide about quests you have not picked up yet."}},
+    {"@type": "Question", "name": "What leaves my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Only the export text you copy yourself: character name, class, level, zone, quest log, recent quests and play time. No chat, no other players, no account details. You can read all of it before you paste it."}},
+    {"@type": "Question", "name": "Which characters does it work for?", "acceptedAnswer": {"@type": "Answer", "text": "Any class, either faction, any level. Route notes are deepest for levels 30 to 40 today. Other levels are planned from zone level bands and your own quest log."}},
+    {"@type": "Question", "name": "What is the companion app?", "acceptedAnswer": {"@type": "Answer", "text": "A small program that reads the addon's saved file when you log out, asks your AI for a new path and puts it in the game. It is optional, it has only been run on a Mac so far, and it is not packaged for download yet."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="brand" href="./" aria-label="Forever Guide, home">
+      <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg>
+      <span>Forever Guide</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#what-you-get">What you get</a>
+      <a href="#questions">Questions</a>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="download/ForeverGuide-0.1.0.zip" download>Download</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="menu" id="menu">
+  <ul>
+    <li><a class="menu-link" href="#how-it-works">How it works</a></li>
+    <li><a class="menu-link" href="#what-you-get">What you get</a></li>
+    <li><a class="menu-link" href="#questions">Questions</a></li>
+    <li><a class="btn btn-primary" href="download/ForeverGuide-0.1.0.zip" download>
+      <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+      Download the addon</a></li>
+  </ul>
+</div>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Free addon for World of Warcraft: Forever</p>
+        <h1 id="hero-title" class="reveal d1">Log in knowing<br> exactly where to go</h1>
+        <p class="hero-sub reveal d2">Forever Guide watches your quests while you play. Then an AI you already use writes the path for your next session, and it ticks itself off as you go.</p>
+        <div class="hero-cta reveal d3">
+          <a class="btn btn-primary" href="download/ForeverGuide-0.1.0.zip" download>
+            <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+            Download the addon
+          </a>
+          <p class="fine">Free. No account. Version 0.1, early and improving.</p>
+        </div>
+        <p class="proof reveal d3">
+          <span class="proof-mark" aria-hidden="true"><svg class="icon-sm" viewBox="0 0 256 256" fill="currentColor"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></svg></span>
+          <span>Knows <strong>42 zones</strong>, their level bands and flight points, checked against the live game client.</span>
+        </p>
+      </div>
+
+      <figure class="hero-visual reveal d2">
+        <p class="sr-only">Picture of the Forever Guide panel in game. It shows the plan "35 to 36: hand in three quests, then work Arathi" with 4 of 14 tasks done. Step 1, Ironforge, is finished: a quest turned in, shopping done, a flight taken. Step 2, Menethil Harbor, has one quest turned in, and the next task, turning in James Hyal to Clerk Lendry, is highlighted. Step 3, Refuge Pointe in Arathi Highlands, comes after.</p>
+        <div class="fg-panel" aria-hidden="true">
+          <div class="fg-top">
+            <span class="fg-title">WoW Forever Guide</span>
+            <span class="fg-ctl"><span>&minus;</span><span>+</span><span class="fg-x">x</span></span>
+          </div>
+          <div class="fg-tabs"><span class="fg-tab on">Path</span><span class="fg-tab">Professions</span></div>
+          <p class="fg-plan-title">35 to 36: hand in three quests, then work Arathi</p>
+          <p class="fg-summary">Hand in three finished quests on the way out of Ironforge, then base in Arathi Highlands, the next zone on the path. A usual session gives about 11,600 xp, a third of level 36, so expect to finish it next time.</p>
+          <div class="fg-bar"><i style="width: 28.6%"></i></div>
+          <p class="fg-bar-text"><span class="fg-num">4</span> of <span class="fg-num">14</span> tasks done</p>
+
+          <div class="fg-steps">
+            <div class="fg-step">
+              <p class="fg-head">&minus; 1. Ironforge <span class="fg-where">Ironforge lv <span class="fg-num">35</span></span><span class="fg-count full fg-num">3/3</span></p>
+              <p class="fg-task done"><span class="fg-box"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span><span class="fg-tag t-turnin">TURN IN</span>Turn in Reclaimers' Business in Desolace<span class="fg-at">Ironforge</span></span></p>
+              <p class="fg-task done"><span class="fg-box"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span><span class="fg-tag t-neutral">BUY</span>Buy Wool Cloth and Sulfuric Acid for Engineering if you see them (9 of each), then sell and repair</span></p>
+              <p class="fg-task done"><span class="fg-box"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span><span class="fg-tag t-neutral">FLY</span>Fly to Menethil Harbor</span></p>
+              <p class="fg-note">One turn-in is waiting here. Do your shopping before you fly.</p>
+            </div>
+            <div class="fg-step">
+              <p class="fg-head">&minus; 2. Menethil Harbor <span class="fg-where">Wetlands lv <span class="fg-num">35</span></span><span class="fg-count fg-num">1/3</span></p>
+              <p class="fg-task done"><span class="fg-box"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span><span class="fg-tag t-turnin">TURN IN</span>Turn in The Thandol Span to Rhag Garmason<span class="fg-at">Menethil Harbor</span></span></p>
+              <p class="fg-task next"><span class="fg-box"></span><span><span class="fg-tag t-turnin">TURN IN</span>Turn in James Hyal to Clerk Lendry<span class="fg-at">Menethil Harbor</span></span></p>
+              <p class="fg-task"><span class="fg-box"></span><span><span class="fg-tag t-neutral">FLY</span>Fly to Refuge Pointe</span></p>
+              <p class="fg-note">Two finished quests are waiting here, so you only pass through. Skip the Wetlands elite quests in your log.</p>
+            </div>
+            <div class="fg-step">
+              <p class="fg-head">&minus; 3. Refuge Pointe <span class="fg-where">Arathi Highlands lv <span class="fg-num">35-36</span></span><span class="fg-count fg-num">0/3</span></p>
+              <p class="fg-task"><span class="fg-box"></span><span><span class="fg-tag t-neutral">GO</span>Arrive at Refuge Pointe</span></p>
+              <p class="fg-task"><span class="fg-box"></span><span><span class="fg-tag t-neutral">HEARTH</span>Set your hearthstone at the Refuge Pointe inn</span></p>
+              <p class="fg-task"><span class="fg-box"></span><span><span class="fg-tag t-accept">ACCEPT</span>Pick up Northfold Manor from Captain Nials</span></p>
+            </div>
+          </div>
+
+          <div class="fg-foot">
+            <span>made <span class="fg-num">2026-11-23 23:54</span> by claude-cli</span>
+            <span class="fg-btn">New path</span>
+          </div>
+        </div>
+        <figcaption>A real plan, written for a level 35 hunter on the way to Arathi Highlands.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Tagline -->
+  <section class="tagline" aria-label="Why it is different">
+    <div class="container">
+      <p data-words>
+        <span class="line">A written guide gives every player the same route.</span>
+        <span class="line">Forever Guide starts from where you logged out last night.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Problem and answer -->
+  <section class="section" aria-labelledby="problem-title">
+    <div class="container problem-grid">
+      <h2 id="problem-title" class="h2 reveal">A fixed route breaks the moment you leave it</h2>
+      <div class="problem-body">
+        <p class="reveal d1">You ran a dungeon with friends. You skipped a zone you hate. You took a week off. A written route is still on step 212, and you are somewhere else.</p>
+        <p class="answer reveal d2">Forever Guide plans again from your real quest log every time you ask, so the path always starts where you stand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section" id="what-you-get" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="benefits-title" class="h2 reveal">What you get each session</h2>
+      </div>
+      <ul class="cards cards-5">
+        <li class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg></span>
+          <h3>Starts where you are standing</h3>
+          <p>The first stop is whatever is ready to hand in, nearest first. Then the quests already in your log. Then new ground.</p>
+        </li>
+        <li class="card reveal d1">
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg></span>
+          <h3>Takes the easy road</h3>
+          <p>It follows the zone order the game was built around and plans green and yellow quests first. Red quests and group quests stay off the path.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg></span>
+          <h3>Ticks itself off</h3>
+          <p>Pick up a quest, finish it, hand it in, gain a level: each task marks itself done. The map pin moves to the next stop by itself.</p>
+        </li>
+        <li class="card reveal d1">
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86ZM62,159.5a8.28,8.28,0,0,0-2.26.32L32,168l8.17-27.76a8,8,0,0,0-.63-6,64,64,0,1,1,26.26,26.26A8,8,0,0,0,62,159.5Zm153.79,28.73L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z"/></svg></span>
+          <h3>Works with the AI you already have</h3>
+          <p>ChatGPT, Claude, Gemini or a model on your own computer. Paste in, paste back. Nothing new to pay for.</p>
+        </li>
+        <li class="card reveal d2">
+          <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></span>
+          <h3>Keeps the AI honest</h3>
+          <p>The AI only orders and explains. Every quest and coordinate comes from your game, and anything it invents is removed before the plan reaches you.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-title" class="h2 reveal">Three steps, and one of them is playing</h2>
+      </div>
+      <ol class="cards cards-3">
+        <li class="card reveal">
+          <div class="step-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"/></svg></span>
+            <span class="step-n">Step 1</span>
+          </div>
+          <h3>Play</h3>
+          <p>The addon notes your quests, your level, where you are and where the time went. It never plays for you.</p>
+        </li>
+        <li class="card reveal d1">
+          <div class="step-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span>
+            <span class="step-n">Step 2</span>
+          </div>
+          <h3>Ask for a path</h3>
+          <p>Type <code class="chip">/fg export</code>, paste the text into any AI chat, and paste the answer back with <code class="chip">/fg import</code>.</p>
+        </li>
+        <li class="card reveal d2">
+          <div class="step-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></svg></span>
+            <span class="step-n">Step 3</span>
+          </div>
+          <h3>Follow it</h3>
+          <p>Type <code class="chip">/fg</code>. Your path is waiting: stops in order, tasks under each one, a pin on the map for the next.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="section" aria-labelledby="numbers-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="numbers-title" class="h2 reveal">Built on the game's own numbers</h2>
+      </div>
+      <dl class="stats">
+        <div class="stat reveal"><dt class="stat-n">42</dt><dd class="stat-l">zones with level bands and flight points</dd></div>
+        <div class="stat reveal d1"><dt class="stat-n">35</dt><dd class="stat-l">dungeons with their level ranges</dd></div>
+        <div class="stat reveal d2"><dt class="stat-n">2,194</dt><dd class="stat-l">automated checks run before every release</dd></div>
+      </dl>
+      <p class="stats-note reveal">The addon is plain Lua. Open the folder and read every line.</p>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section" aria-labelledby="install-title">
+    <div class="container install-grid">
+      <div class="section-head">
+        <h2 id="install-title" class="h2 reveal">Install in a minute</h2>
+      </div>
+      <ol class="install-list">
+        <li class="reveal"><span>Download the zip and unzip it.</span></li>
+        <li class="reveal d1"><span>Move the ForeverGuide folder into <code class="chip chip-wrap">World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns</code>.</span></li>
+        <li class="reveal d2"><span>Log out to the character screen, log back in, and type <code class="chip">/fg</code>.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="section" id="questions" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="section-head">
+        <h2 id="faq-title" class="h2 reveal">Questions</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item open reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-1-q">Is it free?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-q"><div><p>Yes. The addon is free, and so is planning with any AI chat you already use.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-q">Do I need to pay for an AI?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-q"><div><p>No. The free tier of any major AI chat can read the export and write a plan.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-q">Is it allowed?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-3-q"><div><p>It follows Blizzard's addon rules as we read them: it is free, its code is readable, and it does nothing for you in game. It reads what the game shows any addon and draws a panel. Blizzard has not reviewed it.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-q">Does it play the game for me?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-4" role="region" aria-labelledby="faq-4-q"><div><p>No. It cannot move, fight, accept quests or click anything. It shows a list and a map pin.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-q">How is this different from a written leveling guide?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-5" role="region" aria-labelledby="faq-5-q"><div><p>A written guide is one route that every player follows step by step. Forever Guide writes a new path each time from your quest log, so it still fits after a dungeon run, a skipped zone or a week away. Today it knows less than a full written guide about quests you have not picked up yet.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-q">What leaves my computer?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-6" role="region" aria-labelledby="faq-6-q"><div><p>Only the export text you copy yourself: character name, class, level, zone, quest log, recent quests and play time. No chat, no other players, no account details. You can read all of it before you paste it.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-q">Which characters does it work for?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-7" role="region" aria-labelledby="faq-7-q"><div><p>Any class, either faction, any level. Route notes are deepest for levels 30 to 40 today. Other levels are planned from zone level bands and your own quest log.</p></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-q">What is the companion app?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-8" role="region" aria-labelledby="faq-8-q"><div><p>A small program that reads the addon's saved file when you log out, asks your AI for a new path and puts it in the game. It is optional, it has only been run on a Mac so far, and it is not packaged for download yet.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="section" aria-labelledby="final-title">
+    <div class="container">
+      <div class="final reveal">
+        <h2 id="final-title" class="h2">Your next session is one paste away</h2>
+        <p class="lead">Free. No account. Delete one folder to remove it.</p>
+        <a class="btn btn-primary" href="download/ForeverGuide-0.1.0.zip" download>
+          <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+          Download the addon
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-row">
+      <a class="brand" href="./">
+        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg>
+        <span>Forever Guide</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://www.instagram.com/wowforeverguide/" rel="noopener">@wowforeverguide on Instagram</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <p class="legal">World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. Forever Guide is not affiliated with or endorsed by Blizzard Entertainment.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
