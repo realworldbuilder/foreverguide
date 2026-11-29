@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#131209">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23131209'/%3E%3Cpath fill='%23d9a760' d='M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<title>Make a plan: Forever Guide</title>
+<meta name="description" content="Paste your Forever Guide export, connect an AI once, and copy your next path back into the game.">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://realworldbuilder.github.io/foreverguide/">
+    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg>
+    <span>Forever Guide</span>
+  </a>
+  <a class="handle" href="https://www.instagram.com/wowforeverguide/" rel="noopener">@wowforeverguide</a>
+</header>
+
+<!-- Shown only when the page was opened from the setup page (../start/?from=start); app.js unhides it. -->
+<nav id="setup-step" class="wrap setup-step" aria-label="Setup" hidden>
+  <a href="../start/#step-3"><span class="setup-n">Step 3 of 4</span> · back to setup</a>
+</nav>
+
+<main id="main" class="wrap">
+  <h1>Make your next path</h1>
+  <p class="lead">Paste what the addon gave you, connect an AI once, and copy the plan back into the game.</p>
+
+  <!-- When the local companion (fg app) serves this page it adds /local.js, which sets window.FOREVERGUIDE_LOCAL,
+       and app.js loads companion.js to fill this section. On the public site it stays hidden and empty. -->
+  <section id="local-panels" class="card" hidden></section>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1"><span class="n">1</span>Paste your export</h2>
+    <p class="hint">In the game, type <code class="chip">/fg export</code> and copy all of the text.</p>
+    <label class="sr-only" for="export">Export text</label>
+    <textarea id="export" class="paste" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste the text from /fg export here"></textarea>
+    <p id="export-note" class="small muted" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2"><span class="n">2</span>Connect an AI</h2>
+
+    <div id="conn-off">
+      <p class="hint">You do this once. Your plans are made with your own account.</p>
+      <div class="row">
+        <button id="or-signin" class="btn btn-primary" type="button">Sign in with OpenRouter</button>
+        <button id="key-open" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="key-form">Use a key I already have</button>
+      </div>
+      <p class="small muted">OpenRouter is free to join, and its free models need no credit.</p>
+      <!-- TODO: link this line to the companion app download once its address exists. The ChatGPT sign in is
+           only offered by the companion: OpenAI requires the sign in to return to 127.0.0.1 on the player's computer. -->
+      <p class="small muted">Have ChatGPT Plus or Pro? The companion app can use your plan.</p>
+
+      <form id="key-form" class="keyform" novalidate hidden>
+        <label for="key-provider">Service</label>
+        <select id="key-provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="custom">Another service, or a model on your computer</option>
+        </select>
+
+        <div id="base-wrap" hidden>
+          <label for="key-base">Address</label>
+          <input id="key-base" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1">
+          <p class="small muted">Any service that works like OpenAI. A model on your computer must allow requests from this page.</p>
+        </div>
+
+        <label for="key-value">Key <span id="key-optional" class="muted" hidden>(if it needs one)</span></label>
+        <input id="key-value" type="password" autocomplete="off" spellcheck="false">
+
+        <label for="key-model">Model</label>
+        <input id="key-model" type="text" autocomplete="off" spellcheck="false">
+
+        <p id="gemini-note" class="small muted" hidden>Google does not offer its free key to people in the EU, UK or EEA.</p>
+        <p class="small muted">Your key is kept only in this browser, on this page, and is sent only to the service you picked.</p>
+        <div class="row">
+          <button id="key-save" class="btn btn-primary" type="submit">Save and connect</button>
+        </div>
+        <p id="key-error" class="small err" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div id="conn-on" hidden>
+      <p class="connected"><span class="dot" aria-hidden="true"></span><span id="conn-label">Connected</span></p>
+      <div id="or-model-wrap">
+        <label for="or-model">Model</label>
+        <select id="or-model"></select>
+        <p id="or-model-note" class="small muted"></p>
+      </div>
+      <div id="key-model-wrap" hidden>
+        <label for="conn-model">Model</label>
+        <input id="conn-model" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row">
+        <button id="disconnect" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3"><span class="n">3</span>Make the plan</h2>
+    <div class="row">
+      <button id="go" class="btn btn-primary" type="button">Make my plan</button>
+      <button id="stop" class="btn btn-ghost" type="button" hidden>Stop</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="result" class="card result" aria-labelledby="r-title" hidden>
+    <p class="eyebrow">Your plan is ready</p>
+    <h2 id="r-title"></h2>
+    <p id="r-count" class="muted"></p>
+    <p id="r-summary"></p>
+    <div class="row">
+      <button id="copy" class="btn btn-primary" type="button">Copy plan</button>
+    </div>
+    <p id="copy-note" class="small" aria-live="polite"></p>
+    <p class="hint">In the game type <code class="chip">/fg import</code>, paste, press Load.</p>
+    <p id="r-setup" class="small" hidden><a class="text-link" href="../start/#step-4">Step 4: put it in the game</a></p>
+    <details>
+      <summary>Show the plan text</summary>
+      <label class="sr-only" for="r-text">Plan text</label>
+      <textarea id="r-text" class="plantext" readonly spellcheck="false"></textarea>
+    </details>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>This page talks only to the AI service you connect. Nothing goes to us. <a class="text-link" href="https://realworldbuilder.github.io/foreverguide/privacy.html">Privacy</a></p>
+  <p><a class="text-link" href="https://realworldbuilder.github.io/foreverguide/">Forever Guide home</a> · <a class="text-link" href="https://www.instagram.com/wowforeverguide/" rel="noopener">@wowforeverguide</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
