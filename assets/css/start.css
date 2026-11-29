@@ -310,6 +310,7 @@ kbd {
 }
 .alt h3 { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text); }
 .alt p { font-size: 14px; line-height: 20px; }
+.alt .path { align-self: stretch; margin-top: 0; }
 .more { width: 100%; }
 .more summary {
   display: inline-flex;
