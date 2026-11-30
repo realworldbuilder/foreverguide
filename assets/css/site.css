@@ -274,6 +274,7 @@ code { font-family: var(--mono); font-style: normal; }
 .menu-open .menu li:nth-child(2) { transition-delay: 150ms; }
 .menu-open .menu li:nth-child(3) { transition-delay: 200ms; }
 .menu-open .menu li:nth-child(4) { transition-delay: 250ms; }
+.menu-open .menu li:nth-child(5) { transition-delay: 300ms; }
 .menu a.menu-link {
   display: inline-flex;
   align-items: center;
@@ -621,6 +622,88 @@ code { font-family: var(--mono); font-style: normal; }
 .step-top { display: flex; align-items: center; justify-content: space-between; }
 .step-n { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--gold); }
 
+/* ---------- Ways to plan ---------- */
+
+.eyebrow-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(217, 167, 96, 0.4);
+  background: rgba(217, 167, 96, 0.1);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.btn-ghost {
+  border: 1px solid var(--line-strong);
+  background: var(--raised-3);
+  color: var(--text);
+}
+.btn-ghost:hover { background: #313131; border-color: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+.btn-ghost:active { transform: scale(0.98); }
+
+.ways { display: grid; gap: 16px; }
+@media (min-width: 768px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .ways { gap: 24px; } }
+.way-first { border-color: rgba(217, 167, 96, 0.4); }
+.way-first:hover { border-color: rgba(217, 167, 96, 0.6); }
+.way-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised-3);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.badge-gold { border-color: transparent; background: var(--gold); color: var(--on-gold); }
+.card p.way-who { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--gold); }
+.card p.way-cost { font-size: 14px; line-height: 20px; color: var(--text); }
+.card p.way-note {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--raised-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+.way-steps { display: flex; flex-direction: column; gap: 8px; counter-reset: wstep; }
+.way-steps li {
+  counter-increment: wstep;
+  position: relative;
+  padding-left: 32px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+.way-steps li::before {
+  content: counter(wstep);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--raised-3);
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.way-act { margin-top: auto; padding-top: 12px; }
+.ways-note { margin-top: 24px; max-width: 680px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.problem-body .btn { margin-top: 8px; }
+
 /* ---------- Numbers ---------- */
 
 .stats {
@@ -651,7 +734,7 @@ code { font-family: var(--mono); font-style: normal; }
 /* ---------- Install ---------- */
 
 .install-grid, .faq-grid, .problem-grid { row-gap: 32px; }
-.install-grid .section-head, .faq-grid .section-head { margin-bottom: 0; }
+.install-grid .section-head, .faq-grid .section-head, .problem-grid .section-head { margin-bottom: 0; }
 .install-grid { display: grid; gap: 32px; }
 @media (min-width: 1024px) { .install-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
 .install-list { display: flex; flex-direction: column; gap: 12px; counter-reset: inst; }
@@ -683,6 +766,9 @@ code { font-family: var(--mono); font-style: normal; }
   font-weight: 600;
 }
 .install-list li span { padding-top: 4px; min-width: 0; }
+.install-list li.install-alt { counter-increment: none; background: none; border-color: transparent; padding: 4px 16px 4px 64px; color: var(--muted); }
+.install-list li.install-alt::before { content: none; }
+.install-list li.install-alt span { padding-top: 0; }
 
 /* ---------- FAQ ---------- */
 

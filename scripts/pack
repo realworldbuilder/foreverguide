@@ -1,6 +1,7 @@
 #!/bin/sh
 # Pack the addon as it is committed in the addon repository into download/ForeverGuide-<version>.zip.
 # Committed, not working-tree: half-finished edits never ship.
+# Also copies the planning page, web/ in the addon repository, to app/ (see the end of this file).
 set -e
 SITE="$(cd "$(dirname "$0")/.." && pwd)"
 ADDON_REPO="${1:-$HOME/projects/forever-guide-addon}"
@@ -12,3 +13,18 @@ rm -f "$SITE"/download/ForeverGuide-*.zip
 git -C "$ADDON_REPO" rev-parse --short HEAD > "$SITE/download/COMMIT"
 rm -rf "$TMP"
 echo "download/ForeverGuide-$VERSION.zip ($(du -h "$SITE/download/ForeverGuide-$VERSION.zip" | cut -f1)) from $(cat "$SITE/download/COMMIT")"
+
+# The planning page: web/ in the addon repository becomes app/ on the site.
+# Committed copy when web/ is in HEAD; until web/ is committed, the working tree copy (and it says so).
+rm -rf "$SITE/app"
+mkdir -p "$SITE/app"
+if git -C "$ADDON_REPO" cat-file -e HEAD:web/index.html 2>/dev/null; then
+  TMPWEB="$(mktemp -d)"
+  git -C "$ADDON_REPO" archive HEAD web | tar -x -C "$TMPWEB"
+  (cd "$TMPWEB/web" && find . -path ./tests -prune -o -type f -print | cpio -pdm --quiet "$SITE/app")
+  rm -rf "$TMPWEB"
+  echo "app/ from $(git -C "$ADDON_REPO" rev-parse --short HEAD) (committed web/)"
+else
+  (cd "$ADDON_REPO/web" && find . -path ./tests -prune -o -type f -print | cpio -pdm --quiet "$SITE/app")
+  echo "app/ from the WORKING TREE of $ADDON_REPO/web (web/ is not committed yet)"
+fi
