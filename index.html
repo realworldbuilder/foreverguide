@@ -36,7 +36,7 @@
   "mainEntity": [
     {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it stays free. Forever Guide is open source under the GPL 3.0 licence, so nobody can put it behind a paywall later. The planning page, the companion app and the Claude Desktop extension are free too."}},
     {"@type": "Question", "name": "Do I need to pay for an AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sign in with a free OpenRouter account on the planning page, whose free models allow about 50 plans a day, or paste into the free tier of any major AI chat. If you already pay for ChatGPT Plus or Pro, or use Claude, you can plan with that instead. We never charge for any of it."}},
-    {"@type": "Question", "name": "What is OpenXP?", "acceptedAnswer": {"@type": "Answer", "text": "Our short way of saying what Forever Guide is: open, free, and yours to read and change. The addon is still called Forever Guide."}},
+    {"@type": "Question", "name": "What is OpenXP?", "acceptedAnswer": {"@type": "Answer", "text": "OpenXP is how Forever Guide learns from its players. When something in the guide does not match your game, you report it in our Discord, the report is checked against the numbers, and the fix ships to everyone in the next version. An addon that counts your own drops is in the works. The addon is still called Forever Guide."}},
     {"@type": "Question", "name": "Is it allowed?", "acceptedAnswer": {"@type": "Answer", "text": "It follows Blizzard's addon rules as we read them: it is free, its code is open for anyone to read, and it does nothing for you in game. It reads what the game shows any addon and draws a panel. Blizzard has not reviewed it."}},
     {"@type": "Question", "name": "Does it play the game for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. It cannot move, fight, accept quests or click anything. It shows a list and a map pin."}},
     {"@type": "Question", "name": "How is this different from a written leveling guide?", "acceptedAnswer": {"@type": "Answer", "text": "A written guide is one route that every player follows step by step. Forever Guide writes a new path each time from your quest log, so it still fits after a dungeon run, a skipped zone or a week away. Today it knows less than a full written guide about quests you have not picked up yet."}},
@@ -60,7 +60,7 @@
     <div class="nav-links">
       <a href="#how-it-works">How it works</a>
       <a href="#connect">Ways to plan</a>
-      <a href="#open-source">Open source</a>
+      <a href="#openxp">OpenXP</a>
       <a href="#questions">Questions</a>
     </div>
     <a class="btn btn-primary btn-sm nav-cta" href="download/ForeverGuide-0.1.0.zip" download>Download</a>
@@ -72,7 +72,7 @@
   <ul>
     <li><a class="menu-link" href="#how-it-works">How it works</a></li>
     <li><a class="menu-link" href="#connect">Ways to plan</a></li>
-    <li><a class="menu-link" href="#open-source">Open source</a></li>
+    <li><a class="menu-link" href="#openxp">OpenXP</a></li>
     <li><a class="menu-link" href="#questions">Questions</a></li>
     <li><a class="btn btn-primary" href="download/ForeverGuide-0.1.0.zip" download>
       <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
@@ -86,7 +86,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="eyebrow-tag">OpenXP</span>Free, open source addon for World of Warcraft: Forever</p>
+        <p class="eyebrow reveal"><span class="eyebrow-tag">OpenXP</span>Free addon for World of Warcraft: Forever, made better by its players</p>
         <h1 id="hero-title" class="reveal d1">Log in knowing<br> exactly where to go</h1>
         <p class="hero-sub reveal d2">Forever Guide watches your quests while you play and turns them into a path for your next session. Every quest and map point comes from your own game, an AI you already have puts them in order, and the path ticks itself off as you go.</p>
         <div class="hero-cta reveal d3">
@@ -244,6 +244,42 @@
     </div>
   </section>
 
+  <!-- OpenXP -->
+  <section class="section" id="openxp" aria-labelledby="openxp-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal"><span class="eyebrow-tag">OpenXP</span>Knowledge from every player</p>
+        <h2 id="openxp-title" class="h2 reveal d1">The guide gets more accurate every time someone plays</h2>
+        <p class="lead reveal d2">OpenXP is how Forever Guide learns. Game data is wrong in places, so players report what does not match their game, the Forever Guide bot collects every report, and the corrected notes ship to everyone.</p>
+      </div>
+      <img class="openxp-crowd reveal" src="assets/art/crowd.webp" width="1960" height="880" loading="lazy" alt="Six players side by side: an orc, a dwarf, a human, a gnome, an undead and a troll, cheering and waving">
+      <ol class="cards cards-3">
+        <li class="card reveal">
+          <div class="step-top"><span class="step-n">Spot it</span></div>
+          <h3>Something does not match your game</h3>
+          <p>A drop that runs colder than the note says. A quest giver the path walked you past. You are the one who sees it first.</p>
+        </li>
+        <li class="card reveal d1">
+          <div class="step-top"><span class="step-n">Say it</span></div>
+          <h3>Tell the Forever Guide bot</h3>
+          <p>Type it in the guide reports channel in our Discord. The bot keeps your report without your name and ticks it so you know it landed.</p>
+        </li>
+        <li class="card reveal d2">
+          <div class="step-top"><span class="step-n">Ship it</span></div>
+          <h3>Everyone gets the fix</h3>
+          <p>Each report is checked against the numbers. The corrected note goes out to every player in the next version of the addon.</p>
+        </li>
+      </ol>
+      <div class="openxp-foot reveal">
+        <a class="btn btn-ghost" href="https://discord.gg/9wTKXsC6P3" rel="noopener">
+          <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          Report something in Discord</a>
+        <p class="fine">Where it started: one note said a hide drops every second kill. That number came from 81 kills, and it did not match play.</p>
+        <p class="fine">In the works: reporting from inside the game, and an addon that counts your own drops so a wrong note corrects itself.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Ways to plan -->
   <section class="section" id="connect" aria-labelledby="connect-title">
     <div class="container">
@@ -314,7 +350,7 @@
   <section class="section" id="open-source" aria-labelledby="open-title">
     <div class="container problem-grid">
       <div class="section-head">
-        <p class="eyebrow reveal"><span class="eyebrow-tag">OpenXP</span>Open, free, yours to read and change</p>
+        <p class="eyebrow reveal">Open, free, yours to read and change</p>
         <h2 id="open-title" class="h2 reveal d1">Open source, so it stays free</h2>
       </div>
       <div class="problem-body">
@@ -372,7 +408,7 @@
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-q">What is OpenXP?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
-          <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-3-q"><div><p>Our short way of saying what Forever Guide is: open, free, and yours to read and change. The addon is still called Forever Guide.</p></div></div>
+          <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-3-q"><div><p>OpenXP is how Forever Guide learns from its players. When something in the guide does not match your game, you report it in our Discord, the report is checked against the numbers, and the fix ships to everyone in the next version. An addon that counts your own drops is in the works. The addon is still called Forever Guide.</p></div></div>
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-q">Is it allowed?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>

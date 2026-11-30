@@ -331,6 +331,21 @@ code { font-family: var(--mono); font-style: normal; }
   .final-art-right { right: -80px; height: 104%; }
 }
 
+.openxp-crowd {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin: 0 auto -16px;
+  filter: drop-shadow(0 0 48px rgba(217, 167, 96, 0.12));
+  pointer-events: none;
+  user-select: none;
+}
+.openxp-foot { margin-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.openxp-foot .fine { max-width: 680px; }
+
 /* ---------- Reveal on scroll ---------- */
 
 .js .reveal {
