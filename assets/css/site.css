@@ -291,6 +291,46 @@ code { font-family: var(--mono); font-style: normal; }
 .menu-open, .menu-open body { overflow: hidden; }
 @media (min-width: 768px) { .menu { display: none; } }
 
+/* ---------- Character art ---------- */
+
+.hero { overflow-x: clip; }
+.hero-stage { position: relative; padding-top: 36%; }
+.hero-stage .fg-panel { z-index: 1; }
+.hero-art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 118%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-48%);
+  filter: drop-shadow(0 0 48px rgba(217, 167, 96, 0.16));
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 1024px) {
+  .hero-visual { margin-top: -64px; }
+  .hero-stage { padding-top: 44%; }
+  .hero-art { width: 147%; transform: translateX(-46%); }
+}
+
+.final { position: relative; }
+.final > :not(.final-art) { position: relative; z-index: 1; }
+.final-art {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 1280px) {
+  .final-art { display: block; }
+  .final-art-left { left: -56px; height: 114%; }
+  .final-art-right { right: -80px; height: 104%; }
+}
+
 /* ---------- Reveal on scroll ---------- */
 
 .js .reveal {
