@@ -15,7 +15,9 @@
   .og h1 { font-size: 60px; line-height: 1; font-weight: 700; white-space: nowrap; letter-spacing: -0.03em; padding-bottom: 8px;
     background: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .og .eyebrow { font-size: 18px; line-height: 28px; }
-  .og .fg-panel { height: 600px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+  .og-stage { position: relative; padding-top: 168px; }
+  .og-art { position: absolute; top: -40px; left: 50%; width: 640px; max-width: none; transform: translateX(-47%); filter: drop-shadow(0 0 48px rgba(217, 167, 96, 0.2)); }
+  .og .fg-panel { position: relative; z-index: 1; height: 600px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
   .og .fg-steps { height: 400px; -webkit-mask-image: none; mask-image: none; }
 </style>
 </head>
@@ -26,6 +28,8 @@
     <h1>Log in knowing<br> exactly where to go</h1>
     <p class="eyebrow">Free addon for World of Warcraft: Forever</p>
   </div>
+  <div class="og-stage">
+  <img class="og-art" src="art/thrall-ready.webp" alt="">
   <div class="fg-panel" aria-hidden="true">
           <div class="fg-top">
             <span class="fg-title">WoW Forever Guide</span>
@@ -65,6 +69,7 @@
             <span class="fg-btn">New path</span>
           </div>
         </div>
+  </div>
 </main>
 </body>
 </html>

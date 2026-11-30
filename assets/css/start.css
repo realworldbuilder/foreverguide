@@ -63,6 +63,22 @@
   color: #ffffff;
 }
 @media (min-width: 640px) { .start-hero h1 { font-size: 48px; line-height: 1; padding-bottom: 8px; } }
+.start-lede { position: relative; align-self: stretch; padding-right: 112px; }
+.start-art {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  height: 184px;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 0 32px rgba(217, 167, 96, 0.16));
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 640px) {
+  .start-lede { padding-right: 176px; }
+  .start-art { right: 24px; height: 296px; }
+}
 .start-sub { max-width: 680px; margin-top: 16px; font-size: 16px; line-height: 24px; color: var(--muted); }
 @media (min-width: 640px) { .start-sub { margin-top: 24px; font-size: 18px; line-height: 28px; } }
 
