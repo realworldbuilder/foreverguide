@@ -19,7 +19,7 @@ $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
 $Base = if ($env:FG_BASE) { $env:FG_BASE } else { 'https://realworldbuilder.github.io/foreverguide' }
-$WheelName = 'foreverguide-0.2.0-py3-none-any.whl'
+$WheelName = 'foreverguide-0.2.1-py3-none-any.whl'
 $FgHome = if ($env:FG_HOME) { $env:FG_HOME } else { Join-Path $env:USERPROFILE 'ForeverGuide' }
 $Bin = Join-Path $FgHome 'bin'
 $Startup = [Environment]::GetFolderPath('Startup')

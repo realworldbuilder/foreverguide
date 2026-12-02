@@ -3,7 +3,7 @@
 // show from the start. Everything else waits for the page. With JavaScript off the page shows both systems.
 (function () {
   var root = document.documentElement;
-  var KEY_DONE = "fg.start.done:" + location.pathname;   // the one-line page and the by-hand page tick apart
+  var KEY_DONE = "fg.start.done:" + location.pathname;
   var KEY_OS = "fg.start.os";
 
   function get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }

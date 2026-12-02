@@ -34,16 +34,16 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it stays free. Forever Guide is open source under the GPL 3.0 licence, so nobody can put it behind a paywall later. The planning page, the companion app and the Claude Desktop extension are free too."}},
-    {"@type": "Question", "name": "Do I need to pay for an AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sign in with a free OpenRouter account on the planning page, whose free models allow about 50 plans a day, or paste into the free tier of any major AI chat. If you already pay for ChatGPT Plus or Pro, or use Claude, you can plan with that instead. We never charge for any of it."}},
+    {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it stays free. Forever Guide is open source under the GPL 3.0 licence, so nobody can put it behind a paywall later. The install line and the planner it sets up are free too."}},
+    {"@type": "Question", "name": "Do I need to pay for an AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pick the free OpenRouter account when the install line asks; its free models allow about 50 plans a day. If you already pay for ChatGPT Plus or Pro, or use Claude, pick that instead. We never charge for any of it."}},
     {"@type": "Question", "name": "What is OpenXP?", "acceptedAnswer": {"@type": "Answer", "text": "OpenXP is how Forever Guide learns from its players. When something in the guide does not match your game, you report it in our Discord, the report is checked against the numbers, and the fix ships to everyone in the next version. An addon that counts your own drops is in the works. The addon is still called Forever Guide."}},
     {"@type": "Question", "name": "Is it allowed?", "acceptedAnswer": {"@type": "Answer", "text": "It follows Blizzard's addon rules as we read them: it is free, its code is open for anyone to read, and it does nothing for you in game. It reads what the game shows any addon and draws a panel. Blizzard has not reviewed it."}},
     {"@type": "Question", "name": "Does it play the game for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. It cannot move, fight, accept quests or click anything. It shows a list and a map pin."}},
     {"@type": "Question", "name": "How is this different from a written leveling guide?", "acceptedAnswer": {"@type": "Answer", "text": "A written guide is one route that every player follows step by step. Forever Guide writes a new path each time from your quest log, so it still fits after a dungeon run, a skipped zone or a week away. Today it knows less than a full written guide about quests you have not picked up yet."}},
-    {"@type": "Question", "name": "What leaves my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The addon itself sends nothing. What goes out is the export text: character name, class, level, zone, quest log, recent quests and play time. It goes only to the AI you connected, never to us. No chat, no other players, no account details. Your key stays in your browser on the planning page, or in your computer's keychain with the app. The app and the extension may also look up quest details by quest id on forever.warcraftdb.com, which says nothing about you."}},
+    {"@type": "Question", "name": "What leaves my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The addon itself sends nothing. When you log out, the planner on your computer gives your AI your character name, class, level, zone, quest log, recent quests and play time. It goes only to the AI you picked, never to us. No chat, no other players, no account details. Your key stays in your computer's keychain. The planner may also look up quest details by quest id on forever.warcraftdb.com, which says nothing about you."}},
     {"@type": "Question", "name": "Which characters does it work for?", "acceptedAnswer": {"@type": "Answer", "text": "Any class, either faction, any level. Route notes are deepest for levels 30 to 40 today. Other levels are planned from zone level bands and your own quest log."}},
-    {"@type": "Question", "name": "What is the companion app?", "acceptedAnswer": {"@type": "Answer", "text": "An optional program, for Mac with an Apple chip for now. It finds your game, installs or updates the addon, and writes a new path by itself when you log out. It is new and early: it is not signed yet, so your Mac shows a warning the first time you open it."}},
-    {"@type": "Question", "name": "Can I sign in with my Claude or Gemini subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Not inside another app. Anthropic and Google do not allow other apps to use those logins, so we do not offer it. If you use Claude, the Claude Desktop extension plans with your own Claude account instead. For Gemini, use a Google key on the planning page, or paste into Gemini by hand."}}
+    {"@type": "Question", "name": "What does the install line put on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The addon, in your game's AddOns folder, and a small planner in a ForeverGuide folder in your home folder. The planner starts with your computer, waits for the game to save, and writes your next path. One line removes both; it is on the install page."}},
+    {"@type": "Question", "name": "Can I use my Claude or Gemini subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Claude, yes: pick Claude and the install line uses Claude Code, Anthropic's own program, signed in with your own account. Gemini, no: Google does not allow other apps to use that login, so use a Google API key instead."}}
   ]
 }
 </script>
@@ -59,7 +59,7 @@
     </a>
     <div class="nav-links">
       <a href="#how-it-works">How it works</a>
-      <a href="#connect">Ways to plan</a>
+      <a href="#connect">Setup</a>
       <a href="#openxp">OpenXP</a>
       <a href="#questions">Questions</a>
     </div>
@@ -71,7 +71,7 @@
 <div class="menu" id="menu">
   <ul>
     <li><a class="menu-link" href="#how-it-works">How it works</a></li>
-    <li><a class="menu-link" href="#connect">Ways to plan</a></li>
+    <li><a class="menu-link" href="#connect">Setup</a></li>
     <li><a class="menu-link" href="#openxp">OpenXP</a></li>
     <li><a class="menu-link" href="#questions">Questions</a></li>
     <li><a class="btn btn-primary" href="start/">
@@ -94,7 +94,7 @@
             <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
             Install the addon
           </a>
-          <p class="fine">Free forever, open source under GPL 3.0. No account. Version 0.1, early and improving.</p>
+          <p class="fine">Free forever, open source under GPL 3.0. No account. Version 0.2, early and improving.</p>
         </div>
         <p class="proof reveal d3">
           <span class="proof-mark" aria-hidden="true"><svg class="icon-sm" viewBox="0 0 256 256" fill="currentColor"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/></svg></span>
@@ -197,12 +197,12 @@
         <li class="card reveal d1">
           <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86ZM62,159.5a8.28,8.28,0,0,0-2.26.32L32,168l8.17-27.76a8,8,0,0,0-.63-6,64,64,0,1,1,26.26,26.26A8,8,0,0,0,62,159.5Zm153.79,28.73L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z"/></svg></span>
           <h3>Works with the AI you already have</h3>
-          <p>A free OpenRouter account, a key you already have, your ChatGPT plan, Claude, or any AI chat by hand. It is your own account, so we never charge you and never see your key.</p>
+          <p>Claude, your ChatGPT plan, a free OpenRouter account, a key you already have, or a model on your own computer. It is your own account, so we never charge you and never see your key.</p>
         </li>
         <li class="card reveal d2">
           <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></span>
           <h3>Every fact comes from your game</h3>
-          <p>The AI only orders and explains. When a plan arrives, the addon removes any quest or map point it did not hand out before you see it, whichever way you planned.</p>
+          <p>The AI only orders and explains. When a plan arrives, the addon removes any quest or map point it did not hand out before you see it.</p>
         </li>
       </ul>
     </div>
@@ -228,9 +228,9 @@
             <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span>
             <span class="step-n">Step 2</span>
           </div>
-          <h3>Ask for a path</h3>
-          <p>Type <code class="chip">/fg export</code>, make the plan on the planning page or in any AI chat, and paste it back with <code class="chip">/fg import</code>. The companion app can do this for you at logout.</p>
-          <p><a class="text-link" href="#connect">Pick a way to plan</a></p>
+          <h3>Log out</h3>
+          <p>Your AI reads what the addon saw and writes your next path. You do nothing: the planner the install line set up does it in the background.</p>
+          <p><a class="text-link" href="#connect">How to set it up</a></p>
         </li>
         <li class="card reveal d2">
           <div class="step-top">
@@ -280,69 +280,32 @@
     </div>
   </section>
 
-  <!-- Ways to plan -->
+  <!-- Setup: the one line -->
   <section class="section" id="connect" aria-labelledby="connect-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="connect-title" class="h2 reveal">Four ways to get your path</h2>
-        <p class="lead reveal d1">Every way uses an AI account of your own, so nothing is paid to us and your key never reaches us. New here? Start with the planning page: nothing to install.</p>
+        <h2 id="connect-title" class="h2 reveal">One line, one question</h2>
+        <p class="lead reveal d1">Paste one line on the computer you play on and say which AI you use. It puts the addon in, signs you in, and checks that your AI answers. Then a new path arrives every time you log out. Nothing to copy, nothing to paste back.</p>
       </div>
       <ul class="ways">
         <li class="card way way-first reveal">
           <div class="way-top">
             <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></span>
-            <span class="badge badge-gold">Start here</span>
+            <span class="badge badge-gold">About two minutes</span>
           </div>
-          <p class="way-who">For everyone, on any computer</p>
-          <h3>The planning page</h3>
-          <p>Paste what <code class="chip">/fg export</code> gave you. Sign in with OpenRouter, or use a key you already have from Anthropic, OpenAI, Google or any compatible service. Copy the plan back into <code class="chip">/fg import</code>.</p>
-          <p class="way-cost">OpenRouter is free to join, and its free models allow about 50 plans a day. Your key stays in your browser.</p>
-          <div class="way-act"><a class="btn btn-primary" href="app/">
-            <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
-            Open the planning page</a></div>
-        </li>
-        <li class="card way reveal d1">
-          <div class="way-top">
-            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M232,168h-8V72a24,24,0,0,0-24-24H56A24,24,0,0,0,32,72v96H24a8,8,0,0,0-8,8v16a24,24,0,0,0,24,24H216a24,24,0,0,0,24-24V176A8,8,0,0,0,232,168ZM48,72a8,8,0,0,1,8-8H200a8,8,0,0,1,8,8v96H48ZM224,192a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8v-8H224ZM152,88a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,88Z"/></svg></span>
-            <span class="badge">New</span>
-          </div>
-          <p class="way-who">For players who want the path waiting at login</p>
-          <h3>The companion app</h3>
-          <p>Finds your game, installs or updates the addon, and writes a new path by itself when you log out. Sign in with OpenRouter, sign in with ChatGPT if you have Plus or Pro, or use a key.</p>
-          <p class="way-cost">Free from us. ChatGPT sign in uses your plan, not a key. Keys stay in your computer's keychain.</p>
-          <p class="way-note">Mac with an Apple chip for now, new and early. It is not signed yet, so your Mac warns you the first time you open it.</p>
-          <div class="way-act"><a class="btn btn-ghost" href="https://github.com/realworldbuilder/foreverguide/releases/download/preview-1/ForeverGuideApp-mac-arm64.zip" rel="noopener">
-            <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
-            Download the Mac app</a></div>
-        </li>
-        <li class="card way reveal">
-          <div class="way-top">
-            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M220.27,158.54a8,8,0,0,0-7.7-.46,20,20,0,1,1,0-36.16A8,8,0,0,0,224,114.69V72a16,16,0,0,0-16-16H171.78a35.36,35.36,0,0,0,.22-4,36.11,36.11,0,0,0-11.36-26.24,36,36,0,0,0-60.55,23.62,36.56,36.56,0,0,0,.14,6.62H64A16,16,0,0,0,48,72v32.22a35.36,35.36,0,0,0-4-.22,36.12,36.12,0,0,0-26.24,11.36,35.7,35.7,0,0,0-9.69,27,36.08,36.08,0,0,0,33.31,33.6,35.68,35.68,0,0,0,6.62-.14V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V165.31A8,8,0,0,0,220.27,158.54ZM208,208H64V165.31a8,8,0,0,0-11.43-7.23,20,20,0,1,1,0-36.16A8,8,0,0,0,64,114.69V72h46.69a8,8,0,0,0,7.23-11.43,20,20,0,1,1,36.16,0A8,8,0,0,0,161.31,72H208v32.23a35.68,35.68,0,0,0-6.62-.14A36,36,0,0,0,204,176a35.36,35.36,0,0,0,4-.22Z"/></svg></span>
-            <span class="badge">New</span>
-          </div>
-          <p class="way-who">For people who use Claude</p>
-          <h3>The Claude Desktop extension</h3>
-          <p>One file: double click it and say yes in Claude Desktop. Then ask Claude to plan your next Forever Guide session. It reads what the addon saved and puts the path in the game.</p>
-          <p class="way-cost">Uses your own Claude account. No key, and nothing to pay us.</p>
-          <div class="way-act"><a class="btn btn-ghost" href="https://github.com/realworldbuilder/foreverguide/releases/download/preview-1/ForeverGuide-mac-arm64.mcpb" rel="noopener">
-            <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
-            Download the extension</a></div>
-        </li>
-        <li class="card way reveal d1">
-          <div class="way-top">
-            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86ZM62,159.5a8.28,8.28,0,0,0-2.26.32L32,168l8.17-27.76a8,8,0,0,0-.63-6,64,64,0,1,1,26.26,26.26A8,8,0,0,0,62,159.5Zm153.79,28.73L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z"/></svg></span>
-          </div>
-          <p class="way-who">For any AI chat you already use</p>
-          <h3>Any AI chat, by hand</h3>
+          <p class="way-who">Windows or Mac</p>
+          <h3>Install with one line</h3>
           <ol class="way-steps">
-            <li>Type <code class="chip">/fg export</code> and copy the text.</li>
-            <li>Paste it into ChatGPT, Claude, Gemini or any chat you like.</li>
-            <li>Paste its answer into <code class="chip">/fg import</code>.</li>
+            <li>Open PowerShell (Windows) or Terminal (Mac).</li>
+            <li>Paste the line from the install page and press Enter.</li>
+            <li>Pick your AI: Claude, ChatGPT, a free OpenRouter account, a key, or Ollama.</li>
           </ol>
-          <p class="way-cost">The free tier of any major AI chat is enough.</p>
+          <p class="way-cost">If your AI answers, you are done. If it does not, it says so and lets you pick another.</p>
+          <div class="way-act"><a class="btn btn-primary" href="start/">
+            <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+            Get the install line</a></div>
         </li>
       </ul>
-      <p class="ways-note reveal">The app and the extension are new this week. Sign in with ChatGPT and the extension are not yet proven with a real account, so if one breaks for you, tell us at <a class="text-link" href="https://www.instagram.com/wowforeverguide/" rel="noopener">@wowforeverguide</a>.</p>
     </div>
   </section>
 
@@ -383,10 +346,9 @@
         <h2 id="install-title" class="h2 reveal">Install in a minute</h2>
       </div>
       <ol class="install-list">
-        <li class="reveal"><span>Download the zip and unzip it.</span></li>
-        <li class="reveal d1"><span>Move the ForeverGuide folder into <code class="chip chip-wrap">World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns</code>.</span></li>
-        <li class="reveal d2"><span>Log out to the character screen, log back in, and type <code class="chip">/fg</code>.</span></li>
-        <li class="install-alt reveal d3"><span>Or let the <a class="text-link" href="#connect">companion app</a> put the addon in for you and keep it up to date.</span></li>
+        <li class="reveal"><span>Open the <a class="text-link" href="start/">install page</a> and copy the line for your computer.</span></li>
+        <li class="reveal d1"><span>Paste it into PowerShell or Terminal, press Enter, and pick your AI.</span></li>
+        <li class="reveal d2"><span>Log in to the game and type <code class="chip">/fg</code>.</span></li>
       </ol>
     </div>
   </section>
@@ -400,11 +362,11 @@
       <div class="faq">
         <div class="faq-item open reveal">
           <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-1-q">Is it free?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
-          <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-q"><div><p>Yes, and it stays free. Forever Guide is open source under the GPL 3.0 licence, so nobody can put it behind a paywall later. The planning page, the companion app and the Claude Desktop extension are free too.</p></div></div>
+          <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-1-q"><div><p>Yes, and it stays free. Forever Guide is open source under the GPL 3.0 licence, so nobody can put it behind a paywall later. The install line and the planner it sets up are free too.</p></div></div>
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-q">Do I need to pay for an AI?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
-          <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-q"><div><p>No. Sign in with a free OpenRouter account on the planning page, whose free models allow about 50 plans a day, or paste into the free tier of any major AI chat. If you already pay for ChatGPT Plus or Pro, or use Claude, you can plan with that instead. We never charge for any of it.</p></div></div>
+          <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-2-q"><div><p>No. Pick the free OpenRouter account when the install line asks; its free models allow about 50 plans a day. If you already pay for ChatGPT Plus or Pro, or use Claude, pick that instead. We never charge for any of it.</p></div></div>
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-q">What is OpenXP?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
@@ -424,19 +386,19 @@
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-q">What leaves my computer?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
-          <div class="faq-a" id="faq-7" role="region" aria-labelledby="faq-7-q"><div><p>The addon itself sends nothing. What goes out is the export text: character name, class, level, zone, quest log, recent quests and play time. It goes only to the AI you connected, never to us. No chat, no other players, no account details. Your key stays in your browser on the planning page, or in your computer's keychain with the app. The app and the extension may also look up quest details by quest id on forever.warcraftdb.com, which says nothing about you.</p></div></div>
+          <div class="faq-a" id="faq-7" role="region" aria-labelledby="faq-7-q"><div><p>The addon itself sends nothing. When you log out, the planner on your computer gives your AI your character name, class, level, zone, quest log, recent quests and play time. It goes only to the AI you picked, never to us. No chat, no other players, no account details. Your key stays in your computer's keychain. The planner may also look up quest details by quest id on forever.warcraftdb.com, which says nothing about you.</p></div></div>
         </div>
         <div class="faq-item reveal">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-q">Which characters does it work for?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
           <div class="faq-a" id="faq-8" role="region" aria-labelledby="faq-8-q"><div><p>Any class, either faction, any level. Route notes are deepest for levels 30 to 40 today. Other levels are planned from zone level bands and your own quest log.</p></div></div>
         </div>
         <div class="faq-item reveal">
-          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-q">What is the companion app?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
-          <div class="faq-a" id="faq-9" role="region" aria-labelledby="faq-9-q"><div><p>An optional program, for Mac with an Apple chip for now. It finds your game, installs or updates the addon, and writes a new path by itself when you log out. It is new and early: it is not signed yet, so your Mac shows a warning the first time you open it.</p></div></div>
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-q">What does the install line put on my computer?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-9" role="region" aria-labelledby="faq-9-q"><div><p>The addon, in your game's AddOns folder, and a small planner in a ForeverGuide folder in your home folder. The planner starts with your computer, waits for the game to save, and writes your next path. One line removes both; it is on the <a class="text-link" href="start/">install page</a>.</p></div></div>
         </div>
         <div class="faq-item reveal">
-          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-10" id="faq-10-q">Can I sign in with my Claude or Gemini subscription?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
-          <div class="faq-a" id="faq-10" role="region" aria-labelledby="faq-10-q"><div><p>Not inside another app. Anthropic and Google do not allow other apps to use those logins, so we do not offer it. If you use Claude, the Claude Desktop extension plans with your own Claude account instead. For Gemini, use a Google key on the planning page, or paste into Gemini by hand.</p></div></div>
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-10" id="faq-10-q">Can I use my Claude or Gemini subscription?<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button></h3>
+          <div class="faq-a" id="faq-10" role="region" aria-labelledby="faq-10-q"><div><p>Claude, yes: pick Claude and the install line uses Claude Code, Anthropic's own program, signed in with your own account. Gemini, no: Google does not allow other apps to use that login, so use a Google API key instead.</p></div></div>
         </div>
       </div>
     </div>
@@ -448,8 +410,8 @@
       <div class="final reveal">
         <img class="final-art final-art-left" src="assets/art/ram-ready-l.webp" width="1168" height="1400" alt="A night elf hunter in goggles, rifle at the ready" loading="lazy">
         <img class="final-art final-art-right" src="assets/art/thrall-roar.webp" width="1324" height="1400" alt="An orc warchief roaring" loading="lazy">
-        <h2 id="final-title" class="h2">Your next session is one paste away</h2>
-        <p class="lead">Free and open source. No account. Delete one folder to remove it.</p>
+        <h2 id="final-title" class="h2">Your next session is one line away</h2>
+        <p class="lead">Free and open source. No account. One line removes it again.</p>
         <a class="btn btn-primary" href="start/">
           <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
           Install the addon

@@ -13,7 +13,7 @@
 set -u
 
 BASE="${FG_BASE:-https://realworldbuilder.github.io/foreverguide}"
-WHEEL_NAME="foreverguide-0.2.0-py3-none-any.whl"
+WHEEL_NAME="foreverguide-0.2.1-py3-none-any.whl"
 FGHOME="${FG_HOME:-$HOME/ForeverGuide}"
 BIN="$FGHOME/bin"
 LABEL="${FG_LABEL:-com.foreverguide.watch}"
