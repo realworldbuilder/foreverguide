@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Build m/data.json, the phone page's own copy of the guide's facts, from knowledge/ in the addon repository.
+
+The phone page (m/) names every quest in a /fg phone link from this file, so it must hold a name for every quest
+the addon's QuestData.lua and EndData.lua name (Phone.IsKnown in the addon): those are built from the same
+knowledge/quests.json and knowledge/ends.json. A quest neither lists travels with its own title in the link.
+
+Usage: scripts/phone-data [path to the addon repository]   (default ~/projects/forever-guide-addon)
+"""
+import json
+import os
+import sys
+
+ADDON = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/projects/forever-guide-addon")
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+K = os.path.join(ADDON, "knowledge")
+
+
+def load(name):
+    with open(os.path.join(K, name)) as f:
+        return json.load(f)
+
+
+def r1(v):
+    return round(float(v), 1) if isinstance(v, (int, float)) else None
+
+
+def point(p):
+    if not isinstance(p, dict) or not p.get("map"):
+        return 0
+    return [p.get("name") or "", p["map"], r1(p.get("x")), r1(p.get("y"))]
+
+
+SIDE = {"alliance": 1, "horde": 2}
+
+quests_k = load("quests.json")
+ends_k = load("ends.json")
+how_k = load("how.json")
+zones_k = load("zones.json")
+
+zones = {}
+for z in zones_k["zones"]:
+    lv = z.get("lv") or [None, None]
+    zones[str(z["map"])] = [z["name"], lv[0], lv[1]]
+for m, z in quests_k["zones"].items():
+    zones.setdefault(str(m), [z["name"], None, None])
+
+# quest id -> [name, level, min, xp, side, kind, giver, ender, bands]
+quests = {}
+for m, z in quests_k["zones"].items():
+    for q in z["quests"]:
+        b = q.get("bands") or {}
+        quests[str(q["id"])] = [
+            q["name"], q.get("level"), q.get("min"), q.get("xp"), SIDE.get(q.get("side"), 0),
+            "" if q.get("kind") in (None, "normal") else q["kind"],
+            point(q.get("start")), point(q.get("end")),
+            [b.get("orange"), b.get("yellow"), b.get("green"), b.get("grey")],
+        ]
+for qid, e in ends_k["quests"].items():
+    row = quests.get(qid)
+    if row is None:
+        if not e.get("name"):
+            continue
+        row = quests[qid] = [e["name"], e.get("level"), e.get("min"), None, SIDE.get(e.get("side"), 0), "",
+                             0, 0, [None, None, None, None]]
+    if not row[7] and e.get("end"):
+        row[7] = point(e["end"])
+
+npcs, objects = how_k["npcs"], how_k["objects"]
+
+
+def spot(thing):
+    s = (thing or {}).get("spots") or []
+    if not s:
+        return 0
+    best = max(s, key=lambda p: p.get("n") or 0)
+    return [best["map"], r1(best.get("x")), r1(best.get("y"))]
+
+
+# quest id -> objectives: [kind, name, need, where, sources]
+#   where: [map, x, y] of the best spot of the first source; sources: [[name, pct, sample, lvlo, lvhi, elite]]
+how = {}
+for qid, q in how_k["quests"].items():
+    rows = []
+    for o in q.get("o") or []:
+        k = o.get("k")
+        src, where = [], 0
+        if k == "item":
+            for f in (o.get("from") or [])[:3]:
+                thing = (npcs if f.get("kind") == "npc" else objects).get(str(f.get("id")))
+                if not thing:
+                    continue
+                lv = thing.get("lv") or [None, None]
+                src.append([thing.get("name") or "", r1(f.get("pct")), f.get("sample"), lv[0], lv[1],
+                            1 if thing.get("elite") else 0])
+                where = where or spot(thing)
+        elif k == "kill":
+            thing = npcs.get(str(o.get("npc")))
+            if thing:
+                lv = thing.get("lv") or [None, None]
+                src.append([thing.get("name") or "", None, None, lv[0], lv[1], 1 if thing.get("elite") else 0])
+                where = spot(thing)
+        elif k == "object":
+            thing = objects.get(str(o.get("object")))
+            if thing:
+                src.append([thing.get("name") or "", None, None, None, None, 0])
+                where = spot(thing)
+        rows.append([k or "", o.get("name") or "", o.get("n"), where, src])
+    if rows:
+        how[qid] = rows
+
+out = {
+    "_": "Built by scripts/phone-data from the Forever Guide addon's knowledge/ (forever.warcraftdb.com, QuestieDB, "
+         "the game client). quests: [name, level, min, xp, side 0 both 1 Alliance 2 Horde, kind, giver, ender, "
+         "bands orange yellow green grey]; giver/ender: [name, map, x, y]. how: [kind, name, need, where [map, x, y], "
+         "sources [[name, drop %, sample, lv lo, lv hi, elite]]]. zones: [name, lv lo, lv hi].",
+    "fetched": quests_k.get("fetched"),
+    "zones": zones,
+    "quests": quests,
+    "how": how,
+}
+dest = os.path.join(SITE, "m", "data.json")
+os.makedirs(os.path.dirname(dest), exist_ok=True)
+with open(dest, "w") as f:
+    json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
+print(f"m/data.json: {len(quests)} quests, {len(how)} with notes, {len(zones)} zones, {os.path.getsize(dest) // 1024} KB")
